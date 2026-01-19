@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIAJES ÉPICOS | Agencia de Viajes Premium - Experiencias Únicas Personalizadas</title>
+    <meta name="description" content="Creamos experiencias de viaje personalizadas que transforman vidas. Somos más que una agencia, somos tus diseñadores de momentos inolvidables.">
+    
+    <!-- Favicon de viajes -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
+    
+    <!-- Preload crítico -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" as="style">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Premium para Agencia de Viajes -->
+    <style>
+        /* ===== VARIABLES DE VIAJES PREMIUM ===== */
+        :root {
+            --primary-blue: #1a365d;
+            --primary-blue-light: #2d5aa0;
+            --primary-teal: #0d9488;
+            --primary-gold: #d4af37;
+            --primary-cream: #fffaf0;
+            --primary-sand: #f5e6d3;
+            --accent-coral: #ff6b6b;
+            --accent-green: #38b2ac;
+            --accent-purple: #9f7aea;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --gradient-ocean: linear-gradient(135deg, #1a365d 0%, #2d5aa0 100%);
+            --gradient-sunset: linear-gradient(135deg, #ff6b6b 0%, #9f7aea 100%);
+            --gradient-sand: linear-gradient(135deg, #f5e6d3 0%, #fffaf0 100%);
+            --shadow-soft: 0 10px 40px rgba(26, 54, 93, 0.1);
+            --shadow-natural: 0 20px 60px rgba(26, 54, 93, 0.15);
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET Y BASE PREMIUM ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--primary-cream);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background: var(--primary-cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        /* ===== PRELOADER DE VIAJES ===== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .preloader-logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+        }
+
+        .preloader-subtitle {
+            font-size: 1.2rem;
+            color: var(--primary-teal);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .loading-bar {
+            width: 400px;
+            height: 2px;
+            background: rgba(26, 54, 93, 0.1);
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-teal);
+            animation: loadBar 2s ease-in-out;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ===== NAVEGACIÓN PREMIUM ===== */
+        .travel-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(26, 54, 93, 0.08);
+            padding: 25px 0;
+            transition: var(--transition-smooth);
+            box-shadow: 0 2px 30px rgba(26, 54, 93, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.4rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 10px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-teal);
+            transition: width 0.4s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+        }
+
+        .nav-cta {
+            background: var(--primary-teal);
+            color: white;
+            border: 2px solid var(--primary-teal);
+            padding: 14px 35px;
+            border-radius: 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+        }
+
+        .nav-cta:hover {
+            background: transparent;
+            color: var(--primary-teal);
+        }
+
+        /* ===== HERO DE VIAJES ÉPICOS ===== */
+        .travel-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,250,240,0.95) 0%, rgba(245,230,211,0.95) 100%);
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=3000&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-teal);
+            font-weight: 500;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            color: var(--primary-blue);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-bottom: 60px;
+            font-weight: 300;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-bottom: 80px;
+        }
+
+        .travel-btn {
+            padding: 20px 45px;
+            border-radius: 0;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            min-width: 220px;
+        }
+
+        .btn-teal {
+            background: var(--primary-teal);
+            color: white;
+            border: 2px solid var(--primary-teal);
+        }
+
+        .btn-teal:hover {
+            background: transparent;
+            color: var(--primary-teal);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-outline-teal {
+            background: transparent;
+            color: var(--primary-teal);
+            border: 2px solid var(--primary-teal);
+        }
+
+        .btn-outline-teal:hover {
+            background: var(--primary-teal);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-top: 100px;
+            padding-top: 60px;
+            border-top: 1px solid rgba(26, 54, 93, 0.1);
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.8rem;
+            color: var(--primary-teal);
+            border: 1px solid rgba(26, 54, 93, 0.1);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-teal);
+            font-weight: 600;
+        }
+
+        /* ===== GALERÍA DE DESTINOS ===== */
+        .destinations-gallery {
+            background: var(--primary-sand);
+            padding: 100px 0;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow-natural);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(26, 54, 93, 0.2);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(26, 54, 93, 0.9), transparent);
+            color: white;
+            padding: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ===== SERVICIOS ÚNICOS ===== */
+        .services-showcase {
+            background: white;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--primary-teal);
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 30px auto 0;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 15px 35px;
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid rgba(26, 54, 93, 0.1);
+            border-radius: 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== GRID DE SERVICIOS ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--primary-cream);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            height: 550px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-natural);
+        }
+
+        .service-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .service-card:hover .service-img {
+            transform: scale(1.05);
+        }
+
+        .service-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(26,54,93,0) 0%, rgba(26,54,93,0.7) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover .service-overlay {
+            opacity: 1;
+        }
+
+        .service-price {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .service-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-category {
+            font-size: 0.9rem;
+            color: var(--primary-teal);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .service-description {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .service-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .service-features i {
+            color: var(--primary-teal);
+            font-size: 0.9rem;
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-small {
+            padding: 12px 25px;
+            border-radius: 0;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-teal-small {
+            background: var(--primary-teal);
+            color: white;
+            border: 2px solid var(--primary-teal);
+        }
+
+        .btn-teal-small:hover {
+            background: transparent;
+            color: var(--primary-teal);
+        }
+
+        .btn-outline-small {
+            background: transparent;
+            color: var(--primary-teal);
+            border: 2px solid var(--primary-teal);
+        }
+
+        .btn-outline-small:hover {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        /* ===== PROCESO DE VIAJE PERSONALIZADO ===== */
+        .process-section {
+            background: var(--primary-cream);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 50px 40px;
+            border: 1px solid rgba(26, 54, 93, 0.08);
+            transition: var(--transition-smooth);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .process-card:hover {
+            box-shadow: var(--shadow-soft);
+            transform: translateY(-10px);
+            border-color: transparent;
+        }
+
+        .process-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(13, 148, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 35px;
+            font-size: 2.5rem;
+            color: var(--primary-teal);
+            transition: var(--transition-smooth);
+        }
+
+        .process-card:hover .process-icon {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        .process-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .process-description {
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .process-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .process-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dark);
+        }
+
+        .process-features i {
+            color: var(--primary-teal);
+        }
+
+        /* ===== DIFERENCIADORES ÚNICOS ===== */
+        .differentiators-section {
+            background: var(--primary-blue);
+            color: white;
+            position: relative;
+        }
+
+        .differentiators-section .section-subtitle {
+            color: var(--primary-cream);
+        }
+
+        .differentiators-section .section-title {
+            color: white;
+        }
+
+        .differentiators-section .section-description {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .differentiators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .differentiator-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .differentiator-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+        }
+
+        .differentiator-icon {
+            font-size: 3.5rem;
+            color: var(--primary-cream);
+            margin-bottom: 25px;
+        }
+
+        .differentiator-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .differentiator-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        /* ===== TESTIMONIOS DE CLIENTES ===== */
+        .testimonials-section {
+            background: var(--primary-cream);
+        }
+
+        .testimonials-slider {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .client-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 25px;
+            border: 3px solid var(--primary-teal);
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .client-name {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .client-trip {
+            color: var(--primary-teal);
+            font-weight: 500;
+        }
+
+        /* ===== CALCULADORA DE VIAJE INTERACTIVA ===== */
+        .calculator-section {
+            background: var(--gradient-sand);
+            padding: 100px 0;
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: var(--shadow-natural);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--primary-cream);
+            border: 1px solid rgba(26, 54, 93, 0.1);
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition-smooth);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231a365d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+        }
+
+        .calculator-result {
+            grid-column: span 2;
+            background: rgba(13, 148, 136, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-title {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .result-price {
+            font-size: 2.5rem;
+            color: var(--primary-teal);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .result-details {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ===== CONTACTO PREMIUM ===== */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(255,250,240,0.95) 0%, rgba(245,230,211,0.95) 100%);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: var(--shadow-natural);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .contact-info {
+            background: var(--primary-blue);
+            color: white;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-cream);
+        }
+
+        .contact-details h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--primary-cream);
+        }
+
+        .contact-details p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            padding: 80px 60px;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 18px 20px;
+            background: var(--primary-cream);
+            border: 1px solid rgba(26, 54, 93, 0.1);
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 180px;
+            resize: vertical;
+            transition: var(--transition-smooth);
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 20px;
+            background: var(--primary-teal);
+            color: white;
+            border: 2px solid var(--primary-teal);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        .form-submit:hover {
+            background: transparent;
+            color: var(--primary-teal);
+        }
+
+        /* ===== FOOTER PREMIUM ===== */
+        .travel-footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 100px 0 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary-cream);
+            color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        .footer-heading {
+            font-size: 1.5rem;
+            margin-bottom: 35px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-cream);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-cream);
+            padding-left: 5px;
+        }
+
+        .footer-links i {
+            color: var(--primary-cream);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+        }
+
+        /* ===== WHATSAPP FLOTANTE ===== */
+        .whatsapp-travel {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+        }
+
+        .whatsapp-btn {
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 50px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ===== SISTEMA DE RESERVA EN TIEMPO REAL ===== */
+        .booking-system {
+            background: var(--gradient-ocean);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .booking-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-cream);
+            color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary-teal);
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1400px) {
+            .container {
+                padding: 0 40px;
+            }
+            
+            .hero-title {
+                font-size: 4.5rem;
+            }
+            
+            .section-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .calculator-form {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-result {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 3.8rem;
+            }
+            
+            .hero-description {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .travel-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 25px;
+            }
+            
+            .section-padding {
+                padding: 80px 0;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+                letter-spacing: 3px;
+            }
+            
+            .hero-features {
+                grid-template-columns: 1fr;
+                margin-top: 60px;
+                padding-top: 40px;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+                letter-spacing: 3px;
+            }
+            
+            .category-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .service-card {
+                height: auto;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 50px 30px;
+            }
+            
+            .whatsapp-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+
+            .gallery-item {
+                height: 300px;
+            }
+
+            .calculator-container {
+                padding: 30px;
+            }
+        }
+
+        /* ===== ANIMACIONES SUAVES ===== */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== UTILIDADES ===== */
+        .text-blue { color: var(--primary-blue); }
+        .text-teal { color: var(--primary-teal); }
+        .text-cream { color: var(--primary-cream); }
+        .text-center { text-align: center; }
+        .mb-30 { margin-bottom: 30px; }
+        .mb-50 { margin-bottom: 50px; }
+        .mt-50 { margin-top: 50px; }
+        .hidden { opacity: 0; visibility: hidden; }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">VIAJES ÉPICOS</div>
+            <div class="preloader-subtitle">DISEÑANDO EXPERIENCIAS ÚNICAS</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Flotante -->
+    <div class="whatsapp-travel">
+        <a href="https://wa.me/5212311444661?text=¡Hola%20VIAJES%20ÉPICOS!%20Quiero%20planear%20mi%20próximo%20viaje%20con%20ustedes." 
+           class="whatsapp-btn" target="_blank" aria-label="Contactar por WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Navegación Premium -->
+    <nav class="travel-nav">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="text-teal">VIAJES</span>ÉPICOS
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#inicio" class="nav-link">INICIO</a></li>
+                <li><a href="#destinos" class="nav-link">DESTINOS</a></li>
+                <li><a href="#servicios" class="nav-link">SERVICIOS</a></li>
+                <li><a href="#proceso" class="nav-link">PROCESO</a></li>
+                <li><a href="#diferenciales" class="nav-link">¿POR QUÉ NOSOTROS?</a></li>
+                <li><a href="#contacto" class="nav-link">CONTACTO</a></li>
+            </ul>
+            
+            <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+                <i class="fab fa-whatsapp"></i> COTIZAR VIAJE
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero de Viajes -->
+    <section class="travel-hero section-padding" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <div class="hero-subtitle">AGENCIA DE VIAJES PREMIUM</div>
+                <h1 class="hero-title">DISEÑAMOS <span class="text-teal">EXPERIENCIAS</span> QUE TRANSFORMAN VIDAS</h1>
+                <p class="hero-description">
+                    Somos más que una agencia de viajes. Somos arquitectos de momentos inolvidables, 
+                    creadores de historias y conectores de culturas. Cada viaje es una obra maestra 
+                    personalizada que supera todas las expectativas.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#destinos" class="travel-btn btn-teal">
+                        <i class="fas fa-globe-americas"></i> EXPLORAR DESTINOS
+                    </a>
+                    <a href="#contacto" class="travel-btn btn-outline-teal">
+                        <i class="fab fa-whatsapp"></i> PLANEAR MI VIAJE
+                    </a>
+                </div>
+                
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h4 class="feature-title">VIAJES 100% PERSONALIZADOS</h4>
+                        <p>Cada itinerario se diseña alrededor de tus sueños</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4 class="feature-title">ASISTENCIA 24/7 DURANTE EL VIAJE</h4>
+                        <p>Tu ángel guardián de viaje siempre disponible</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h4 class="feature-title">ACCESO A EXPERIENCIAS EXCLUSIVAS</h4>
+                        <p>Eventos y lugares que no encontrarás por tu cuenta</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="feature-title">PROTECCIÓN Y SEGURIDAD TOTAL</h4>
+                        <p>Tu tranquilidad es nuestra prioridad número uno</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Destinos -->
+    <section class="destinations-gallery section-padding" id="destinos">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">INSPÍRATE</div>
+                <h2 class="section-title">DESTINOS <span class="text-teal">INOLVIDABLES</span></h2>
+                <p class="section-description">
+                    Desde playas paradisíacas hasta metrópolis vibrantes. Seleccionamos los destinos 
+                    más extraordinarios del mundo para crear tu próxima aventura perfecta.
+                </p>
+            </div>
+            
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Maldivas - Paraíso tropical" class="gallery-img" loading="lazy">
+                    <div class="gallery-caption">MALDIVAS - PARAÍSO TROPICAL</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Japón - Cultura milenaria" class="gallery-img" loading="lazy">
+                    <div class="gallery-caption">JAPÓN - CULTURA MILENARIA</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         alt="París - Ciudad del amor" class="gallery-img" loading="lazy">
+                    <div class="gallery-caption">PARÍS - CIUDAD DEL AMOR</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Nueva York - La ciudad que nunca duerme" class="gallery-img" loading="lazy">
+                    <div class="gallery-caption">NUEVA YORK - LA CIUDAD QUE NUNCA DUERME</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Santorini - Atardeceres mágicos" class="gallery-img" loading="lazy">
+                    <div class="gallery-caption">SANTORINI - ATARDECERES MÁGICOS</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1536152470836-b943b246224c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Costa Rica - Aventura y naturaleza" class="gallery-img" loading="lazy">
+                    <div class="gallery-caption">COSTA RICA - AVENTURA Y NATURALEZA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Únicos -->
+    <section class="services-showcase section-padding" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">EXPERIENCIAS EXCLUSIVAS</div>
+                <h2 class="section-title">SERVICIOS <span class="text-teal">PERSONALIZADOS</span></h2>
+                <p class="section-description">
+                    Ofrecemos mucho más que boletos de avión y reservas de hotel. Creamos experiencias 
+                    completas que se adaptan perfectamente a tu estilo de viaje y tus sueños.
+                </p>
+            </div>
+            
+            <!-- Filtros de Servicios -->
+            <div class="category-filters">
+                <button class="category-btn active" data-filter="all">TODOS LOS SERVICIOS</button>
+                <button class="category-btn" data-filter="luna">LUNA DE MIEL</button>
+                <button class="category-btn" data-filter="aventura">AVENTURA</button>
+                <button class="category-btn" data-filter="lujo">VIAJES DE LUJO</button>
+                <button class="category-btn" data-filter="familiar">FAMILIARES</button>
+                <button class="category-btn" data-filter="cultural">CULTURALES</button>
+            </div>
+            
+            <!-- Grid de Servicios -->
+            <div class="services-grid">
+                <!-- Servicio 1: Luna de Miel Premium -->
+                <div class="service-card" data-category="luna">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1519677100203-7c61d0b01354?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Luna de Miel Premium" class="service-img" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="service-price">DESDE $3,500 USD</div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-category">LUNA DE MIEL</div>
+                        <h3 class="service-title">LUNA DE MIEL PREMIUM</h3>
+                        <p class="service-description">
+                            Creamos el viaje romántico perfecto con experiencias privadas, cenas bajo las estrellas, 
+                            suites con jacuzzi privado y cada detalle pensado para el amor.
+                        </p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Cena privada en la playa al atardecer</li>
+                            <li><i class="fas fa-check"></i> Suite de lujo con jacuzzi privado</li>
+                            <li><i class="fas fa-check"></i> Experiencias fotográficas profesionales</li>
+                            <li><i class="fas fa-check"></i> Tratamientos de spa para parejas</li>
+                        </ul>
+                        <div class="service-actions">
+                            <a href="https://wa.me/5212311444661?text=Me%20interesa%20la%20Luna%20de%20Miel%20Premium" 
+                               class="btn-small btn-teal-small" target="_blank">
+                                <i class="fab fa-whatsapp"></i> COTIZAR
+                            </a>
+                            <a href="#contacto" class="btn-small btn-outline-small">
+                                <i class="fas fa-info-circle"></i> DETALLES
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Servicio 2: Aventura Extrema -->
+                <div class="service-card" data-category="aventura">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1536152470836-b943b246224c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Aventura Extrema" class="service-img" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="service-price">DESDE $2,800 USD</div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-category">AVENTURA</div>
+                        <h3 class="service-title">EXPEDICIÓN DE AVENTURA EXTREMA</h3>
+                        <p class="service-description">
+                            Para los espíritus libres que buscan adrenalina. Desde trekking en montañas 
+                            hasta buceo con tiburones, diseñamos la aventura que tu corazón desea.
+                        </p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Guías de aventura certificados</li>
+                            <li><i class="fas fa-check"></i> Equipo profesional incluido</li>
+                            <li><i class="fas fa-check"></i> Alojamiento en lugares remotos</li>
+                            <li><i class="fas fa-check"></i> Seguro de aventura especializado</li>
+                        </ul>
+                        <div class="service-actions">
+                            <a href="https://wa.me/5212311444661?text=Me%20interesa%20la%20Expedición%20de%20Aventura%20Extrema" 
+                               class="btn-small btn-teal-small" target="_blank">
+                                <i class="fab fa-whatsapp"></i> COTIZAR
+                            </a>
+                            <a href="#contacto" class="btn-small btn-outline-small">
+                                <i class="fas fa-info-circle"></i> DETALLES
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Servicio 3: Viaje Cultural Inmersivo -->
+                <div class="service-card" data-category="cultural">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Viaje Cultural" class="service-img" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="service-price">DESDE $4,200 USD</div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-category">CULTURAL</div>
+                        <h3 class="service-title">INMERSIÓN CULTURAL PROFUNDA</h3>
+                        <p class="service-description">
+                            Vive la cultura como un local, no como turista. Acceso a comunidades, 
+                            ceremonias tradicionales, clases de cocina con chefs locales y encuentros auténticos.
+                        </p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Encuentros con comunidades locales</li>
+                            <li><i class="fas fa-check"></i> Clases de cocina tradicional</li>
+                            <li><i class="fas fa-check"></i> Ceremonias y festivales exclusivos</li>
+                            <li><i class="fas fa-check"></i> Guías antropólogos especializados</li>
+                        </ul>
+                        <div class="service-actions">
+                            <a href="https://wa.me/5212311444661?text=Me%20interesa%20la%20Inmersión%20Cultural%20Profunda" 
+                               class="btn-small btn-teal-small" target="_blank">
+                                <i class="fab fa-whatsapp"></i> COTIZAR
+                            </a>
+                            <a href="#contacto" class="btn-small btn-outline-small">
+                                <i class="fas fa-info-circle"></i> DETALLES
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón para ver más servicios -->
+            <div class="text-center mt-50">
+                <a href="#contacto" class="travel-btn btn-teal" style="min-width: 300px;">
+                    <i class="fas fa-concierge-bell"></i> SOLICITAR SERVICIO PERSONALIZADO
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema de Reserva en Tiempo Real -->
+    <section class="booking-system section-padding" id="reserva">
+        <div class="container booking-container">
+            <div class="section-header">
+                <div class="section-subtitle" style="color: var(--primary-cream);">RESERVA INTELIGENTE</div>
+                <h2 class="section-title">RESERVA EN <span class="text-cream">TIEMPO REAL</span></h2>
+                <p class="section-description">
+                    Nuestro sistema exclusivo te muestra disponibilidad y precios actualizados al segundo. 
+                    Sin sorpresas, sin esperas.
+                </p>
+            </div>
+            
+            <div class="booking-steps">
+                <div class="booking-step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">SELECCIONA TU DESTINO</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Elige entre 150+ destinos premium</p>
+                </div>
+                <div class="booking-step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">PERSONALIZA TU VIAJE</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Ajusta cada detalle a tu medida</p>
+                </div>
+                <div class="booking-step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">CONFIRMACIÓN INMEDIATA</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Recibe tu itinerario al instante</p>
+                </div>
+            </div>
+            
+            <a href="#calculadora" class="travel-btn btn-teal" style="background: var(--primary-cream); color: var(--primary-blue); border-color: var(--primary-cream);">
+                <i class="fas fa-calculator"></i> CALCULAR MI VIAJE
+            </a>
+        </div>
+    </section>
+
+    <!-- Proceso de Viaje Personalizado -->
+    <section class="process-section section-padding" id="proceso">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">DISEÑO METICULOSO</div>
+                <h2 class="section-title">PROCESO DE <span class="text-teal">PLANIFICACIÓN</span></h2>
+                <p class="section-description">
+                    Cada viaje es una obra maestra que requiere atención meticulosa a los detalles. 
+                    Así es como transformamos tus sueños en realidad.
+                </p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="process-title">CONSULTA PROFUNDA</h3>
+                    <p class="process-description">
+                        Nos sumergimos en tus deseos, preferencias y sueños. No solo preguntamos 
+                        "¿a dónde quieres ir?", sino "¿cómo quieres sentirte?".
+                    </p>
+                    <ul class="process-features">
+                        <li><i class="fas fa-check"></i> Entrevista personal de 90 minutos</li>
+                        <li><i class="fas fa-check"></i> Análisis de estilo de viaje</li>
+                        <li><i class="fas fa-check"></i> Identificación de necesidades específicas</li>
+                        <li><i class="fas fa-check"></i> Definición de presupuesto ideal</li>
+                    </ul>
+                </div>
+                
+                <div class="process-card">
+                    <div class="process-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3 class="process-title">DISEÑO DE ITINERARIO</h3>
+                    <p class="process-description">
+                        Nuestros diseñadores de viajes crean un itinerario único que equilibra 
+                        actividades, descanso y momentos mágicos inesperados.
+                    </p>
+                    <ul class="process-features">
+                        <li><i class="fas fa-check"></i> 3 opciones de itinerario personalizadas</li>
+                        <li><i class="fas fa-check"></i> Mapas interactivos detallados</li>
+                        <li><i class="fas fa-check"></i> Reservas exclusivas anticipadas</li>
+                        <li><i class="fas fa-check"></i> Plan de contingencia integrado</li>
+                    </ul>
+                </div>
+                
+                <div class="process-card">
+                    <div class="process-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3 class="process-title">EXPERIENCIA EN VIVO</h3>
+                    <p class="process-description">
+                        Tu diseñador de viajes te acompaña virtualmente 24/7. Resolvemos cualquier 
+                        imprevisto y añadimos sorpresas durante el viaje.
+                    </p>
+                    <ul class="process-features">
+                        <li><i class="fas fa-check"></i> Asistencia 24/7 durante el viaje</li>
+                        <li><i class="fas fa-check"></i> Actualizaciones en tiempo real</li>
+                        <li><i class="fas fa-check"></i> Sorpresas personalizadas in situ</li>
+                        <li><i class="fas fa-check"></i> Fotógrafo de viaje disponible</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de Viaje Interactiva -->
+    <section class="calculator-section section-padding" id="calculadora">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">PLANIFICACIÓN INTELIGENTE</div>
+                <h2 class="section-title">CALCULADORA DE <span class="text-teal">VIAJE</span></h2>
+                <p class="section-description">
+                    Obtén una estimación personalizada al instante. Luego, nuestro equipo perfeccionará 
+                    cada detalle para crear tu viaje soñado.
+                </p>
+            </div>
+            
+            <div class="calculator-container">
+                <h3 style="color: var(--primary-blue); margin-bottom: 20px; font-size: 1.8rem;">CALCULA TU VIAJE IDEAL</h3>
+                <form id="travelCalculator" class="calculator-form">
+                    <div class="form-group">
+                        <label class="form-label" for="destination">DESTINO</label>
+                        <select id="destination" class="form-select" required>
+                            <option value="">Selecciona un destino</option>
+                            <option value="europa">Europa</option>
+                            <option value="asia">Asia</option>
+                            <option value="america">América</option>
+                            <option value="africa">África</option>
+                            <option value="oceania">Oceanía</option>
+                            <option value="caribe">Caribe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="travelers">VIAJEROS</label>
+                        <select id="travelers" class="form-select" required>
+                            <option value="">Número de personas</option>
+                            <option value="1">1 persona</option>
+                            <option value="2">2 personas</option>
+                            <option value="4">4 personas</option>
+                            <option value="6">6 personas</option>
+                            <option value="8+">8+ personas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="nights">NOCHES</label>
+                        <select id="nights" class="form-select" required>
+                            <option value="">Duración del viaje</option>
+                            <option value="3-5">3-5 noches</option>
+                            <option value="6-8">6-8 noches</option>
+                            <option value="9-12">9-12 noches</option>
+                            <option value="13+">13+ noches</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="category">CATEGORÍA</label>
+                        <select id="category" class="form-select" required>
+                            <option value="">Tipo de viaje</option>
+                            <option value="economy">Económico</option>
+                            <option value="comfort">Confort</option>
+                            <option value="premium">Premium</option>
+                            <option value="luxury">Lujo</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="form-submit" style="grid-column: span 2;">
+                        <i class="fas fa-calculator"></i> CALCULAR PRESUPUESTO
+                    </button>
+                </form>
+                
+                <div id="calculatorResult" class="calculator-result">
+                    <h4 class="result-title">ESTIMADO PARA TU VIAJE:</h4>
+                    <div class="result-price" id="calculatedPrice">$0 USD</div>
+                    <p class="result-details" id="resultDetails">
+                        Este es un estimado preliminar. Un diseñador de viajes se contactará para 
+                        ofrecerte una cotización exacta y personalizada.
+                    </p>
+                    <a href="#contacto" class="btn-small btn-teal-small" style="margin-top: 20px;">
+                        <i class="fab fa-whatsapp"></i> SOLICITAR COTIZACIÓN EXACTA
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciadores Únicos -->
+    <section class="differentiators-section section-padding" id="diferenciales">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">EL FACTOR VIAJES ÉPICOS</div>
+                <h2 class="section-title">¿POR QUÉ <span class="text-cream">ELEGIRNOS</span>?</h2>
+                <p class="section-description">
+                    Lo que nos hace diferentes no es solo lo que hacemos, sino cómo lo hacemos 
+                    y el impacto que tiene en tu experiencia de viaje.
+                </p>
+            </div>
+            
+            <div class="differentiators-grid">
+                <div class="differentiator-card">
+                    <div class="differentiator-icon">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h3 class="differentiator-title">DISEÑADOR DE VIAJE PERSONAL</h3>
+                    <p class="differentiator-description">
+                        No trabajas con un agente, sino con un diseñador de experiencias que 
+                        te conoce y anticipa tus necesidades antes de que las expreses.
+                    </p>
+                </div>
+                
+                <div class="differentiator-card">
+                    <div class="differentiator-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="differentiator-title">MOMENTOS MÁGICOS INCLUIDOS</h3>
+                    <p class="differentiator-description">
+                        Cada itinerario incluye al menos 3 "momentos mágicos" sorpresa que 
+                        no están en el programa pero que recordarás toda la vida.
+                    </p>
+                </div>
+                
+                <div class="differentiator-card">
+                    <div class="differentiator-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="differentiator-title">GARANTÍA DE SATISFACCIÓN 100%</h3>
+                    <p class="differentiator-description">
+                        Si algo no cumple tus expectativas, lo corregimos inmediatamente o 
+                        te reembolsamos esa parte del viaje. Sin preguntas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios de Clientes -->
+    <section class="testimonials-section section-padding" id="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">HISTORIAS REALES</div>
+                <h2 class="section-title">VIAJEROS <span class="text-teal">FELICES</span></h2>
+                <p class="section-description">
+                    Más de 1,500 viajeros han vivido experiencias transformadoras con nosotros. 
+                    Estas son algunas de sus historias.
+                </p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b786d4d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="María González" class="client-photo" loading="lazy">
+                    <p class="testimonial-text">
+                        "Viajes Épicos no solo planeó nuestra luna de miel, sino que creó una experiencia 
+                        que fortaleció nuestro amor. Los 'momentos mágicos' fueron tan especiales que 
+                        todavía los recordamos cada día."
+                    </p>
+                    <div class="client-name">MARÍA GONZÁLEZ</div>
+                    <div class="client-trip">Luna de Miel en Santorini - Junio 2023</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Premium -->
+    <section class="contact-section section-padding" id="contacto">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2 class="contact-title">TU VIAJE COMIENZA AQUÍ</h2>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 50px; line-height: 1.8;">
+                        Cuéntanos tus sueños de viaje y nosotros haremos el resto. Un diseñador 
+                        de viajes se contactará contigo en menos de 24 horas para empezar a crear 
+                        tu experiencia perfecta.
+                    </p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WHATSAPP EXCLUSIVO</h4>
+                            <p>+52 1 231 144 4661</p>
+                            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Respuesta en menos de 15 minutos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>HORARIOS FLEXIBLES</h4>
+                            <p>Lunes a Domingo: 7:00 AM - 11:00 PM</p>
+                            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Porque los sueños de viaje no tienen horario</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>CERTIFICACIONES</h4>
+                            <p>ASTA • IATA • Sustainable Travel</p>
+                            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Los más altos estándares de la industria</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>COBERTURA GLOBAL</h4>
+                            <p>150+ destinos en 6 continentes</p>
+                            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Tu próximo destino ya está en nuestro radar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h2 class="contact-title" style="color: var(--primary-blue);">SOLICITA TU DISEÑO DE VIAJE</h2>
+                    <form id="travelContactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="travelName">NOMBRE COMPLETO *</label>
+                            <input type="text" id="travelName" class="form-input" required placeholder="¿Cómo te llamas?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelEmail">CORREO ELECTRÓNICO *</label>
+                            <input type="email" id="travelEmail" class="form-input" required placeholder="tucorreo@ejemplo.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelPhone">WHATSAPP *</label>
+                            <input type="tel" id="travelPhone" class="form-input" required placeholder="+52 1 234 567 8900">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelDestination">DESTINO(S) DE INTERÉS *</label>
+                            <input type="text" id="travelDestination" class="form-input" required placeholder="Ej: Japón, Maldivas, Italia...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelDates">FECHAS APROXIMADAS *</label>
+                            <input type="text" id="travelDates" class="form-input" required placeholder="Ej: Marzo 2024, 2 semanas">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelType">TIPO DE VIAJE *</label>
+                            <select id="travelType" class="form-select" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="luna">Luna de Miel / Romántico</option>
+                                <option value="aventura">Aventura / Expedición</option>
+                                <option value="cultural">Cultural / Inmersivo</option>
+                                <option value="lujo">Lujo / Premium</option>
+                                <option value="familiar">Familiar / Multigeneracional</option>
+                                <option value="negocios">Viaje de Negocios</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelBudget">PRESUPUESTO APROXIMADO *</label>
+                            <select id="travelBudget" class="form-select" required>
+                                <option value="">Selecciona un rango</option>
+                                <option value="economy">$1,000 - $3,000 USD</option>
+                                <option value="comfort">$3,000 - $6,000 USD</option>
+                                <option value="premium">$6,000 - $12,000 USD</option>
+                                <option value="luxury">$12,000+ USD</option>
+                                <option value="custom">Personalizado / Empresarial</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelDream">TU SUEÑO DE VIAJE *</label>
+                            <textarea id="travelDream" class="form-textarea" required placeholder="Describe tu viaje ideal. ¿Qué experiencias te emocionan? ¿Qué momentos quieres vivir? ¿Qué emoción quieres sentir al regresar?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="form-submit">
+                            <i class="fab fa-whatsapp"></i> ENVIAR MI SUEÑO DE VIAJE
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Premium -->
+    <footer class="travel-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">VIAJES ÉPICOS</div>
+                    <p class="footer-description">
+                        Transformamos sueños en experiencias inolvidables. No vendemos viajes, 
+                        diseñamos momentos que cambian vidas. Conectamos corazones con destinos 
+                        a través de experiencias auténticas y personalizadas.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/5212311444661" class="social-link" target="_blank" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-heading">SERVICIOS EXCLUSIVOS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Luna de Miel Premium</a></li>
+                        <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Expediciones de Aventura</a></li>
+                        <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Inmersiones Culturales</a></li>
+                        <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Viajes de Lujo Personalizados</a></li>
+                        <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Experiencias Familiares</a></li>
+                        <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Viajes de Negocios Premium</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-heading">DESTINOS POPULARES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#destinos"><i class="fas fa-chevron-right"></i> Santorini, Grecia</a></li>
+                        <li><a href="#destinos"><i class="fas fa-chevron-right"></i> Kyoto, Japón</a></li>
+                        <li><a href="#destinos"><i class="fas fa-chevron-right"></i> Maldivas</a></li>
+                        <li><a href="#destinos"><i class="fas fa-chevron-right"></i> Costa Rica</a></li>
+                        <li><a href="#destinos"><i class="fas fa-chevron-right"></i> París, Francia</a></li>
+                        <li><a href="#destinos"><i class="fas fa-chevron-right"></i> Nueva York, USA</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-heading">CONTACTO RÁPIDO</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/5212311444661" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: +52 1 231 144 4661</a></li>
+                        <li><a href="mailto:info@viajespicos.com"><i class="fas fa-envelope"></i> info@viajespicos.com</a></li>
+                        <li><a href="#contacto"><i class="fas fa-phone-alt"></i> Lunes-Domingo: 7AM-11PM</a></li>
+                        <li><a href="#contacto"><i class="fas fa-map-marker-alt"></i> Oficinas en CDMX, GDL, MTY</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 VIAJES ÉPICOS. TODOS LOS DERECHOS RESERVADOS. | AGENCIA DE VIAJES PREMIUM CERTIFICADA</p>
+                <p style="margin-top: 15px; font-size: 0.9rem;">
+                    ASTA • IATA • Sustainable Travel International • Miembros de Virtuoso • 
+                    WhatsApp Exclusivo: +52 1 231 144 4661 • Respuesta en 15 minutos garantizada
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript para Agencia de Viajes -->
+    <script>
+        // ===== PRELOADER =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const preloader = document.getElementById('preloader');
+            
+            const loadTimer = setTimeout(() => {
+                preloader.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                initializeTravelAnimations();
+            }, 1200);
+            
+            window.addEventListener('load', () => {
+                clearTimeout(loadTimer);
+                preloader.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                initializeTravelAnimations();
+            });
+        });
+
+        // ===== INICIALIZAR ANIMACIONES =====
+        function initializeTravelAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        
+                        if (entry.target.classList.contains('gallery-item')) {
+                            const delay = Array.from(document.querySelectorAll('.gallery-item')).indexOf(entry.target) * 100;
+                            setTimeout(() => {
+                                entry.target.style.opacity = '1';
+                                entry.target.style.transform = 'translateY(0)';
+                            }, delay);
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.service-card, .process-card, .differentiator-card, .gallery-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+        }
+
+        // ===== FILTRADO DE SERVICIOS =====
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        categoryBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                categoryBtns.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                serviceCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 400);
+                    }
+                });
+            });
+        });
+
+        // ===== CALCULADORA DE VIAJE =====
+        document.getElementById('travelCalculator').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const destination = document.getElementById('destination').value;
+            const travelers = parseInt(document.getElementById('travelers').value) || 2;
+            const nights = document.getElementById('nights').value;
+            const category = document.getElementById('category').value;
+            
+            // Precios base por categoría
+            const basePrices = {
+                'economy': 800,
+                'comfort': 1200,
+                'premium': 2000,
+                'luxury': 3500
+            };
+            
+            // Multiplicadores por destino
+            const destinationMultipliers = {
+                'europa': 1.2,
+                'asia': 1.1,
+                'america': 1.0,
+                'africa': 1.3,
+                'oceania': 1.4,
+                'caribe': 1.5
+            };
+            
+            // Multiplicadores por duración
+            const nightsMultipliers = {
+                '3-5': 1.0,
+                '6-8': 1.8,
+                '9-12': 2.5,
+                '13+': 3.5
+            };
+            
+            // Cálculo
+            const basePrice = basePrices[category] || 1200;
+            const destMultiplier = destinationMultipliers[destination] || 1.0;
+            const nightsMultiplier = nightsMultipliers[nights] || 1.0;
+            
+            let total = basePrice * destMultiplier * nightsMultiplier * travelers;
+            
+            // Ajuste final
+            total = Math.round(total / 100) * 100;
+            
+            // Mostrar resultado
+            const resultDiv = document.getElementById('calculatorResult');
+            const priceElement = document.getElementById('calculatedPrice');
+            const detailsElement = document.getElementById('resultDetails');
+            
+            priceElement.textContent = `$${total.toLocaleString()} USD`;
+            detailsElement.innerHTML = `
+                Estimado para <strong>${travelers} persona(s)</strong> en categoría 
+                <strong>${category}</strong> por <strong>${nights}</strong> noches.<br><br>
+                <em>Este es un estimado preliminar. Un diseñador de viajes se contactará para 
+                ofrecerte una cotización exacta y personalizada con todos los detalles incluidos.</em>
+            `;
+            
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // ===== FORMULARIO DE CONTACTO DE VIAJES =====
+        document.getElementById('travelContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('travelName').value;
+            const email = document.getElementById('travelEmail').value;
+            const phone = document.getElementById('travelPhone').value;
+            const destination = document.getElementById('travelDestination').value;
+            const dates = document.getElementById('travelDates').value;
+            const type = document.getElementById('travelType').value;
+            const budget = document.getElementById('travelBudget').value;
+            const dream = document.getElementById('travelDream').value;
+            
+            // Nombres para los tipos de viaje
+            const typeNames = {
+                'luna': 'Luna de Miel / Romántico',
+                'aventura': 'Aventura / Expedición',
+                'cultural': 'Cultural / Inmersivo',
+                'lujo': 'Lujo / Premium',
+                'familiar': 'Familiar / Multigeneracional',
+                'negocios': 'Viaje de Negocios'
+            };
+            
+            // Nombres para los presupuestos
+            const budgetNames = {
+                'economy': '$1,000 - $3,000 USD',
+                'comfort': '$3,000 - $6,000 USD',
+                'premium': '$6,000 - $12,000 USD',
+                'luxury': '$12,000+ USD',
+                'custom': 'Personalizado / Empresarial'
+            };
+            
+            const whatsappMessage = 
+                `*¡SOLICITUD DE DISEÑO DE VIAJE - VIAJES ÉPICOS!*%0A%0A` +
+                `*Nombre:* ${name}%0A` +
+                `*Email:* ${email}%0A` +
+                `*WhatsApp:* ${phone}%0A` +
+                `*Destino(s) deseado(s):* ${destination}%0A` +
+                `*Fechas aproximadas:* ${dates}%0A` +
+                `*Tipo de viaje:* ${typeNames[type] || type}%0A` +
+                `*Presupuesto aproximado:* ${budgetNames[budget] || budget}%0A` +
+                `*Sueño de viaje:*%0A${dream}%0A%0A` +
+                `*¿Cómo te enteraste de nosotros?*%0A(Web, Instagram, Recomendación, etc.)`;
+            
+            // Abrir WhatsApp
+            window.open(`https://wa.me/5212311444661?text=${whatsappMessage}`, '_blank');
+            
+            // Feedback visual
+            const submitBtn = this.querySelector('.form-submit');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> SUEÑO DE VIAJE ENVIADO';
+            submitBtn.style.background = 'var(--primary-green-light)';
+            submitBtn.style.borderColor = 'var(--primary-green-light)';
+            
+            // Resetear formulario
+            this.reset();
+            
+            // Restaurar botón
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.background = 'var(--primary-teal)';
+                submitBtn.style.borderColor = 'var(--primary-teal)';
+            }, 3000);
+        });
+
+        // ===== SCROLL SUAVE =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== EFECTO SCROLL EN NAV =====
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.travel-nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 5px 30px rgba(26, 54, 93, 0.1)';
+                nav.style.padding = '15px 0';
+            } else {
+                nav.style.boxShadow = '0 2px 30px rgba(26, 54, 93, 0.05)';
+                nav.style.padding = '25px 0';
+            }
+        });
+
+        // ===== FUNCIÓN PARA COTIZACIÓN RÁPIDA =====
+        function quickQuote(serviceName, price) {
+            const message = `¡Hola VIAJES ÉPICOS! Me interesa cotizar el servicio: *${serviceName}* (${price}). Por favor, envíenme información detallada y disponibilidad.`;
+            window.open(`https://wa.me/5212311444661?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // ===== GALERÍA INTERACTIVA =====
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.querySelector('img').src;
+                const imgAlt = this.querySelector('img').alt;
+                
+                const modal = document.createElement('div');
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100%';
+                modal.style.height = '100%';
+                modal.style.backgroundColor = 'rgba(0,0,0,0.9)';
+                modal.style.display = 'flex';
+                modal.style.justifyContent = 'center';
+                modal.style.alignItems = 'center';
+                modal.style.zIndex = '10000';
+                modal.style.cursor = 'pointer';
+                
+                const modalImg = document.createElement('img');
+                modalImg.src = imgSrc;
+                modalImg.alt = imgAlt;
+                modalImg.style.maxWidth = '90%';
+                modalImg.style.maxHeight = '90%';
+                modalImg.style.objectFit = 'contain';
+                modalImg.style.borderRadius = '10px';
+                
+                modal.appendChild(modalImg);
+                document.body.appendChild(modal);
+                
+                modal.addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+            });
+        });
+
+        // ===== CONTADOR DE DESTINOS DINÁMICO =====
+        function updateDestinationCounter() {
+            const counterElement = document.querySelector('.destination-counter');
+            if (counterElement) {
+                let count = 120;
+                const interval = setInterval(() => {
+                    counterElement.textContent = count;
+                    count += 5;
+                    if (count > 150) {
+                        clearInterval(interval);
+                        counterElement.textContent = '150+';
+                    }
+                }, 50);
+            }
+        }
+
+        // Iniciar contador cuando sea visible
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    updateDestinationCounter();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const counterSection = document.querySelector('.differentiators-section');
+        if (counterSection) {
+            // Añadir contador dinámico
+            const counterHtml = '<div class="destination-counter" style="font-size: 3rem; font-weight: 700; color: var(--primary-cream); margin: 20px 0;">120</div>';
+            counterSection.querySelector('.differentiators-grid').insertAdjacentHTML('beforeend', 
+                `<div class="differentiator-card">
+                    <div class="differentiator-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="differentiator-title">DESTINOS DISPONIBLES</h3>
+                    ${counterHtml}
+                    <p class="differentiator-description">
+                        Y seguimos añadiendo nuevos destinos cada mes. Tu próximo viaje ya está en nuestro radar.
+                    </p>
+                </div>`
+            );
+            
+            setTimeout(() => {
+                const newCounter = document.querySelector('.destination-counter');
+                if (newCounter) {
+                    counterObserver.observe(newCounter);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
